@@ -1,0 +1,78 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type ValidateResult = 
+ record {
+   error: text;
+   username: text;
+   valid: bool;
+ };
+type UserSettings = 
+ record {
+   apiKeysJson: text;
+   settingsJson: text;
+   updatedAt: int;
+ };
+type UserProfile = 
+ record {
+   avatarUrl: text;
+   displayName: text;
+   email: text;
+   linkedAt: int;
+   principalId: text;
+   provider: text;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type RollbackResult = 
+ record {
+   message: text;
+   success: bool;
+ };
+type DeployResult = 
+ record {
+   deploymentId: text;
+   error: text;
+   logs: text;
+   status: text;
+   url: text;
+ };
+service : {
+  deleteUserData: () -> ();
+  deployFilesToNetlify: (siteName: text, netlifyToken: text, indexHtml: 
+   text, cssContent: text, jsContent: text) -> (DeployResult);
+  deployToNetlify: (siteName: text, netlifyToken: text) -> (DeployResult);
+  deployToVercel: (projectName: text, vercelToken: text) -> (DeployResult);
+  fetchPageContent: (pageUrl: text) -> (text);
+  getBraveApiKey: () -> (text) query;
+  getDeployStatus: (platform: text, deploymentId: text, token: text) ->
+   (DeployResult);
+  getUserProfile: () -> (opt UserProfile);
+  getUserSettings: () -> (opt UserSettings);
+  imageSearch: (searchQuery: text) -> (text);
+  rollbackDeployment: (platform: text, deploymentId: text, token: text) ->
+   (RollbackResult);
+  saveUserProfile: (profile: UserProfile) -> ();
+  saveUserSettings: (settingsJson: text, apiKeysJson: text) -> ();
+  setBraveApiKey: (key: text) -> ();
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  validateApiToken: (platform: text, token: text) -> (ValidateResult);
+  webSearch: (searchQuery: text) -> (text);
+}

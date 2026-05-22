@@ -1,0 +1,64 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type TransformationInput__393053780 =
+  {context : Blob; response : http_request_result__756930887};
+type TransformationOutput__639479249 = http_request_result__756930887;
+type UserProfile__1009003526 =
+  {
+    avatarUrl : Text;
+    displayName : Text;
+    email : Text;
+    linkedAt : Int;
+    principalId : Text;
+    provider : Text
+  };
+type UserSettings__1004788553 =
+  {apiKeysJson : Text; settingsJson : Text; updatedAt : Int};
+type http_header__378061955 = {name : Text; value : Text};
+type http_request_result__756930887 =
+  {body : Blob; headers : [http_header__378061955]; status : Nat};
+actor {
+  stable var braveApiKey : Text;
+  stable ic :
+    actor {
+      http_request :
+        shared {
+                 body : ?Blob;
+                 headers : [{name : Text; value : Text}];
+                 max_response_bytes : ?Nat64;
+                 method : {#delete; #get; #head; #post; #put};
+                 transform :
+                   ?{
+                      context : Blob;
+                      function :
+                        shared query TransformationInput__393053780 ->
+                          async TransformationOutput__639479249
+                    };
+                 url : Text
+               } ->
+          async
+            {
+              body : Blob;
+              headers : [{name : Text; value : Text}];
+              status : Nat16
+            }
+    };
+  stable userProfiles :
+    {
+      var root : Node__46230540<Principal, UserProfile__1009003526>;
+      var size : Nat__490723111
+    };
+  stable userSettings :
+    {
+      var root : Node__46230540<Principal, UserSettings__1004788553>;
+      var size : Nat__490723111
+    }
+};

@@ -1,0 +1,26 @@
+{
+  "overview": "VOID Studio — a full-featured browser-based web IDE combining code editing, live preview, AI assistance, deployment, and developer utilities in one place.",
+  "features": [
+    "Monaco code editor with 30+ language support",
+    "20+ visual themes with real-time switching",
+    "AI assistant supporting 12 providers",
+    "Live preview for HTML/CSS/JS",
+    "One-click Netlify/Vercel deployment",
+    "120+ API key management",
+    "Developer utilities panel",
+    "Kanban, notes, and activity tracking",
+    "God Mode visual effects",
+    "Voice input for AI chat"
+  ],
+  "category": "web-ide",
+  "tags": [
+    "ide",
+    "code-editor",
+    "developer-tools",
+    "productivity",
+    "ai",
+    "monaco",
+    "themes"
+  ],
+  "last_updated": "2026-05-21T18:54:20.561Z"
+}
